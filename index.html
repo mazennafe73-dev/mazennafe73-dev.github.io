@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mazen Digital Assets — Digital Game Assets &amp; Tools</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 2rem 1rem;
+    }
+    .container { max-width: 860px; margin: 0 auto; }
+    header {
+      padding: 2.5rem 2rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 1.5rem;
+    }
+    h1 { font-size: 2rem; margin-bottom: 0.5rem; }
+    .subtitle { color: var(--muted); font-size: 1.05rem; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+    }
+    .card h2 { font-size: 1.15rem; color: var(--accent); margin-bottom: 0.5rem; }
+    .card p { color: var(--muted); font-size: 0.95rem; }
+    #contact {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.75rem;
+    }
+    #contact h2 { margin-bottom: 0.75rem; color: var(--accent); }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 2rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Mazen Digital Assets</h1>
+      <p class="subtitle">
+        Independent creator of modular 3D environments, UI kits, and developer tools for Unity, Unreal Engine (Fab), and indie game creators.
+      </p>
+    </header>
+
+    <section class="grid">
+      <div class="card">
+        <h2>Unity &amp; Fab Assets</h2>
+        <p>Production-ready URP/Unity 6 and Unreal Engine 5 modular asset packs, clean topology, and clear documentation.</p>
+      </div>
+      <div class="card">
+        <h2>UI / HUD &amp; Icons</h2>
+        <p>Scalable vector and PNG game interface kits designed for rapid prototyping and commercial indie releases.</p>
+      </div>
+      <div class="card">
+        <h2>3D Printable Models</h2>
+        <p>Watertight STL models, tabletop accessories, and modular terrain tested for reliable FDM &amp; resin printing.</p>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Contact &amp; Support</h2>
+      <p>For asset support, custom licensing, or publisher inquiries, please reach out directly:</p>
+      <p style="margin-top: 0.75rem;">
+        <strong>Support Email:</strong> <a href="mailto:mazen.nafee@gmail.com">mazen.nafee@gmail.com</a><br />
+        <strong>itch.io Profile:</strong> <a href="https://mazennafe.itch.io" target="_blank" rel="noopener">mazennafe.itch.io</a>
+      </p>
+    </section>
+
+    <footer>
+      <p>&copy; 2026 Mazen Digital Assets. All rights reserved.</p>
+    </footer>
+  </div>
+</body>
+</html>
