@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VoxelMint Studio — Unity 6 &amp; Unreal Engine 5.5+ Developer Tools</title>
-  <meta name="description" content="Zero-dependency, allocation-free C# &amp; C++ runtime and editor plugins built for Unity 6 (URP &amp; Built-in) and Unreal Engine 5.5+." />
-  <meta property="og:title" content="VoxelMint Studio — Unity 6 &amp; Unreal Engine 5.5+ Developer Tools" />
-  <meta property="og:description" content="6 Unity 6 tools (200–229 FPS, 0 B steady GC) and 3 Unreal Engine 5.5+ C++ plugins with full source, demos &amp; automated tests." />
+  <title>Mazen Nafe (VoxelMint Studio) — Unity 6 &amp; Unreal Engine 5.5+ Tools &amp; Gameplay Engineer</title>
+  <meta name="description" content="Mazen Nafe (VoxelMint Studio) — Unity 6 C# (URP, Shaders, UI, Physics, Editor Tools, 0 B GC Optimization) &amp; Unreal Engine 5.5+ C++ Developer. Available for remote contracts, freelance projects, and studio roles." />
+  <meta property="og:title" content="Mazen Nafe · VoxelMint Studio — Unity 6 &amp; UE 5.5+ Engineer" />
+  <meta property="og:description" content="6 shipped Unity 6 URP tools (200–229 FPS, 0 B steady GC), 3 Live on Epic Fab, 6 Live on itch.io, and 3 Unreal Engine 5.5+ C++ plugins. Available for remote hire." />
   <meta property="og:image" content="./publisher_promo_banner_1200x200.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <style>
@@ -21,30 +21,73 @@
       --gold: #fbbf24;
       --emerald: #34d399;
       --purple: #a78bfa;
+      --rose: #fb7185;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
       background: radial-gradient(circle at top center, #111d36 0%, var(--bg) 55%);
       color: var(--text);
       line-height: 1.6;
-      padding: 2rem 1.25rem 4rem;
+      padding: 1.5rem 1.25rem 4rem;
     }
-    .container { max-width: 1120px; margin: 0 auto; }
+    .container { max-width: 1140px; margin: 0 auto; }
+
+    /* Top Nav */
+    nav.topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+      padding: 0.65rem 1rem;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      backdrop-filter: blur(8px);
+    }
+    .brand-mini { font-weight: 900; letter-spacing: -0.02em; font-size: 0.98rem; color: var(--text); text-decoration: none; }
+    .brand-mini span { color: var(--accent); }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.88rem; font-weight: 600; }
+    .nav-links a:hover { color: var(--accent); }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: #a7f3d0;
+      background: rgba(52, 211, 153, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+    }
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 8px var(--emerald);
+    }
+
+    /* Hero */
     header.hero {
       background: linear-gradient(135deg, rgba(15, 23, 42, 0.96), rgba(10, 17, 32, 0.96));
       border: 1px solid var(--border);
       border-radius: 18px;
       padding: 2.25rem;
-      margin-bottom: 2rem;
+      margin-bottom: 1.5rem;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 1.75rem;
     }
     .avatar {
-      width: 96px;
-      height: 96px;
+      width: 100px;
+      height: 100px;
       border-radius: 18px;
       border: 2px solid var(--accent);
       object-fit: cover;
@@ -54,68 +97,92 @@
     .eyebrow {
       font-size: 0.78rem;
       font-weight: 800;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.12em;
       color: var(--emerald);
       text-transform: uppercase;
       margin-bottom: 0.35rem;
     }
-    h1 { font-size: clamp(1.85rem, 3.2vw, 2.6rem); font-weight: 900; letter-spacing: -0.02em; }
-    .subtitle { color: var(--muted); font-size: 1.04rem; margin-top: 0.45rem; max-width: 720px; }
-    .cta-row { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 1.15rem; }
+    h1 { font-size: clamp(1.75rem, 3.1vw, 2.55rem); font-weight: 900; letter-spacing: -0.02em; line-height: 1.18; }
+    .subtitle { color: var(--muted); font-size: 1.02rem; margin-top: 0.55rem; max-width: 760px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.2rem; }
     .btn {
       display: inline-block;
       padding: 0.55rem 1.05rem;
       border-radius: 9px;
       font-weight: 700;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       text-decoration: none;
       border: 1px solid var(--border);
       background: var(--card);
       color: var(--text);
-      transition: border-color 0.15s ease, transform 0.15s ease;
+      transition: border-color 0.15s ease, transform 0.15s ease, background 0.15s ease;
     }
     .btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .btn-hire { background: rgba(52, 211, 153, 0.16); border-color: var(--emerald); color: #a7f3d0; }
     .btn-primary { background: rgba(56, 189, 248, 0.14); border-color: var(--accent); color: #bae6fd; }
+    .btn-yt { background: rgba(251, 113, 133, 0.12); border-color: rgba(251, 113, 133, 0.5); color: #fecdd3; }
+
+    /* Stats Strip */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 0.9rem;
+      margin-bottom: 1.75rem;
+    }
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem 1.15rem;
+    }
+    .stat-val { font-size: 1.35rem; font-weight: 900; color: var(--text); }
+    .stat-val.accent { color: var(--accent); }
+    .stat-val.emerald { color: var(--emerald); }
+    .stat-label { font-size: 0.8rem; color: var(--muted); margin-top: 0.15rem; }
+
     .banner-wrap {
-      margin-bottom: 2.25rem;
+      margin-bottom: 2rem;
       border-radius: 14px;
       overflow: hidden;
       border: 1px solid var(--border);
     }
     .banner-wrap img { display: block; width: 100%; height: auto; }
+
+    /* Sections */
     .section-head {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
       flex-wrap: wrap;
       gap: 0.5rem;
-      margin: 2.25rem 0 1rem;
+      margin: 2.35rem 0 1rem;
     }
     .section-head h2 { font-size: 1.45rem; font-weight: 800; }
-    .section-head span { color: var(--muted); font-size: 0.92rem; }
+    .section-head span { color: var(--muted); font-size: 0.9rem; }
+
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
       gap: 1.15rem;
     }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 1.4rem;
+      padding: 1.35rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 0.85rem;
     }
-    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
+    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
     .card-thumb {
       width: 100%;
       aspect-ratio: 16 / 9;
       object-fit: cover;
       border-radius: 10px;
       border: 1px solid var(--border);
-      margin-bottom: 0.55rem;
+      margin-bottom: 0.6rem;
       display: block;
       background: #070b14;
     }
@@ -130,178 +197,219 @@
       background: rgba(56, 189, 248, 0.1);
     }
     .tag-ue { border-color: rgba(167, 139, 250, 0.45); color: #ddd6fe; background: rgba(167, 139, 250, 0.12); }
+    .tag-live { border-color: rgba(52, 211, 153, 0.5); color: #a7f3d0; background: rgba(52, 211, 153, 0.12); }
     .metric { font-size: 0.78rem; font-weight: 800; color: var(--emerald); }
-    .card h3 { font-size: 1.2rem; font-weight: 800; margin-top: 0.25rem; }
-    .card p { color: var(--muted); font-size: 0.93rem; }
-    .specs { list-style: none; display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .card h3 { font-size: 1.18rem; font-weight: 800; margin-top: 0.3rem; }
+    .card p { color: var(--muted); font-size: 0.92rem; margin-top: 0.25rem; }
+    .specs { list-style: none; display: flex; flex-wrap: wrap; gap: 0.42rem; }
     .specs li {
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       color: #cbd5e1;
       background: rgba(7, 11, 20, 0.65);
       border: 1px solid var(--border);
       border-radius: 6px;
       padding: 0.2rem 0.55rem;
     }
-    .card-links { display: flex; flex-wrap: wrap; gap: 0.6rem; padding-top: 0.35rem; }
-    .card-links a { font-size: 0.86rem; font-weight: 700; color: var(--accent); text-decoration: none; }
+    .card-links { display: flex; flex-wrap: wrap; gap: 0.5rem 0.8rem; padding-top: 0.4rem; border-top: 1px solid rgba(37, 52, 79, 0.7); }
+    .card-links a { font-size: 0.84rem; font-weight: 700; color: var(--accent); text-decoration: none; }
+    .card-links a.link-fab { color: var(--emerald); }
+    .card-links a.link-yt { color: var(--rose); }
     .card-links a:hover { text-decoration: underline; }
-    #contact {
-      margin-top: 2.5rem;
+
+    /* Services / Capabilities for Recruiters & Clients */
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+    }
+    .service-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 1.75rem;
+      padding: 1.25rem;
     }
-    #contact h2 { color: var(--accent); margin-bottom: 0.65rem; font-size: 1.3rem; }
-    #contact a { color: var(--accent); text-decoration: none; }
-    #contact a:hover { text-decoration: underline; }
+    .service-card h3 { font-size: 1.05rem; font-weight: 800; color: var(--accent); margin-bottom: 0.4rem; }
+    .service-card p { font-size: 0.89rem; color: var(--muted); }
+
+    #contact {
+      margin-top: 2.5rem;
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.96), rgba(20, 30, 51, 0.96));
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      border-radius: 16px;
+      padding: 2rem;
+    }
+    #contact h2 { color: var(--text); margin-bottom: 0.55rem; font-size: 1.38rem; }
+    #contact p { color: var(--muted); max-width: 760px; }
+    .contact-links { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 1.15rem; }
     footer {
       text-align: center;
       color: var(--muted);
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       margin-top: 2.5rem;
     }
   </style>
 </head>
 <body>
   <div class="container">
+    <nav class="topbar">
+      <a class="brand-mini" href="#">VoxelMint <span>Studio</span> &middot; Mazen Nafe</a>
+      <div class="nav-links">
+        <a href="#unity-tools">Unity 6 Tools</a>
+        <a href="#ue5-plugins">UE 5.5 C++</a>
+        <a href="#services">Hire / Capabilities</a>
+        <a href="#contact">Contact</a>
+        <span class="status-pill"><span class="status-dot"></span>Available for Remote Contracts (GMT+2)</span>
+      </div>
+    </nav>
+
     <header class="hero">
       <img class="avatar" src="./publisher_avatar_200x200.png" alt="VoxelMint Studio Logo" />
       <div class="hero-body">
-        <div class="eyebrow">Independent Engine Engineering &bull; Unity 6 &amp; UE 5.5+</div>
-        <h1>VoxelMint Studio</h1>
+        <div class="eyebrow">Unity 6 C# &amp; Unreal Engine 5.5+ C++ &bull; Gameplay, Tools, Shaders &amp; Optimization</div>
+        <h1>Mazen Nafe &mdash; VoxelMint Studio</h1>
         <p class="subtitle">
-          Zero-dependency, allocation-free C# &amp; C++ runtime and editor plugins built for production Unity 6 (URP &amp; Built-in) and Unreal Engine 5.5+ projects.
+          Game systems &amp; tools engineer building zero-dependency, allocation-free C# &amp; C++ runtime and editor plugins for Unity 6 (URP &amp; Built-in) and Unreal Engine 5.5+. Available for remote indie contracts, technical polish, performance optimization, and custom Unity/UE tool development.
         </p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="https://assetstore.unity.com/publishers/169136" target="_blank" rel="noopener">Unity Asset Store (#169136)</a>
-          <a class="btn" href="https://www.fab.com/sellers/VoxelMint%20Studio" target="_blank" rel="noopener">Epic Fab Store</a>
-          <a class="btn" href="https://voxelmint.itch.io" target="_blank" rel="noopener">itch.io Tools &amp; Lite Builds</a>
-          <a class="btn" href="https://cults3d.com/en/users/voxelmint" target="_blank" rel="noopener">Cults3D</a>
+          <a class="btn btn-hire" href="#contact">Hire Me / Request Evaluation Build</a>
+          <a class="btn btn-primary" href="https://www.fab.com/sellers/VoxelMint%20Studio" target="_blank" rel="noopener">Epic Fab Store (3 Live)</a>
+          <a class="btn" href="https://voxelmint.itch.io" target="_blank" rel="noopener">itch.io (6 Live Tools)</a>
+          <a class="btn" href="https://assetstore.unity.com/publishers/169136" target="_blank" rel="noopener">Unity Asset Store (#169136)</a>
+          <a class="btn btn-yt" href="https://www.youtube.com/@voxelmint_dev" target="_blank" rel="noopener">YouTube Demos (12 Videos)</a>
         </div>
       </div>
     </header>
+
+    <section class="stats-grid" aria-label="Engineering Highlights">
+      <div class="stat-box">
+        <div class="stat-val emerald">200&ndash;229 FPS</div>
+        <div class="stat-label">Verified Unity 6 URP runtime benchmarks</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val accent">0 B GC Alloc</div>
+        <div class="stat-label">Steady-frame allocation discipline via pooling</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val">9 Shipped Systems</div>
+        <div class="stat-label">6 Unity 6 C# tools + 3 UE 5.5 C++ plugins</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val">GMT+2 (EET)</div>
+        <div class="stat-label">Full overlap with EU / UK &amp; US morning teams</div>
+      </div>
+    </section>
 
     <div class="banner-wrap">
       <img src="./publisher_promo_banner_1200x200.png" alt="VoxelMint Studio Unity 6 Tools Banner" />
     </div>
 
-    <div class="section-head">
-      <h2>Unity 6 Developer Suite (URP &amp; Built-in)</h2>
-      <span>Clean .asmdef Isolation &bull; Full C# Source &bull; Demo Scenes &amp; NUnit Tests</span>
+    <div class="section-head" id="unity-tools">
+      <h2>Unity 6 Shipped Systems &amp; Tools (URP &amp; Built-in)</h2>
+      <span>Clean .asmdef Isolation &bull; Full C# Source &bull; Automated NUnit Tests &bull; 1080p Profiler Demos</span>
     </div>
 
     <section class="grid">
-      <article class="card">
-        <div>
-          <img class="card-thumb" src="./media/01_cover.png" alt="VoxelMint Procedural UI Showcase" loading="lazy" />
-          <div class="card-top">
-            <span class="tag">01 &bull; UI / HUD</span>
-            <span class="metric">229.4 FPS &bull; 0 B GC</span>
-          </div>
-          <h3>VoxelMint Procedural UI</h3>
-          <p>Single-batch SDF rounded corners, asymmetric borders, dashed strokes, ScriptableObject themes, pooled notifications, and explicit gamepad navigation.</p>
-        </div>
-        <ul class="specs">
-          <li>1 Shared Material</li>
-          <li>RectMask2D Safe</li>
-          <li>5/5 NUnit Tests</li>
-        </ul>
-        <div class="card-links">
-          <a href="https://assetstore.unity.com/publishers/169136" target="_blank" rel="noopener">Unity Asset Store</a>
-          <a href="https://voxelmint.itch.io" target="_blank" rel="noopener">Free Lite / Pro on itch.io</a>
-        </div>
-      </article>
-
-      <article class="card">
-        <div>
-          <img class="card-thumb" src="./media/02_cover.png" alt="VoxelMint Debug Pro Showcase" loading="lazy" />
-          <div class="card-top">
-            <span class="tag">02 &bull; DEBUGGING</span>
-            <span class="metric">200.0 FPS &bull; 0 B GC</span>
-          </div>
-          <h3>VoxelMint Debug Pro</h3>
-          <p>GPU-instanced 3D lines, rays, oriented boxes, spheres, and world-projected labels that work identically in Editor and Development Builds.</p>
-        </div>
-        <ul class="specs">
-          <li>X-Ray ZTest Toggle</li>
-          <li>Release IL Stripped</li>
-          <li>4/4 NUnit Tests</li>
-        </ul>
-        <div class="card-links">
-          <a href="https://assetstore.unity.com/publishers/169136" target="_blank" rel="noopener">Unity Asset Store</a>
-          <a href="https://voxelmint.itch.io" target="_blank" rel="noopener">Free Lite / Pro on itch.io</a>
-        </div>
-      </article>
-
-      <article class="card">
-        <div>
-          <img class="card-thumb" src="./media/03_cover.png" alt="VoxelMint Project Guardian Before vs After Showcase" loading="lazy" />
-          <div class="card-top">
-            <span class="tag">03 &bull; EDITOR QA</span>
-            <span class="metric">&lt;= 8 ms/Frame Budget</span>
-          </div>
-          <h3>VoxelMint Project Guardian</h3>
-          <p>Standalone, Odin-free time-sliced project validator with crash-safe JSON checkpoints, one-click Auto-Fixers, and opt-in build gatekeeping.</p>
-        </div>
-        <ul class="specs">
-          <li>JSON &amp; Markdown Export</li>
-          <li>1-Click Uninstall</li>
-          <li>4/4 NUnit Tests</li>
-        </ul>
-        <div class="card-links">
-          <a href="https://assetstore.unity.com/publishers/169136" target="_blank" rel="noopener">Unity Asset Store</a>
-          <a href="https://voxelmint.itch.io" target="_blank" rel="noopener">Free Lite / Pro on itch.io</a>
-        </div>
-      </article>
-
-      <article class="card">
-        <div>
-          <img class="card-thumb" src="./media/04_cover.png" alt="VoxelMint Runtime Model Loader Workshop Showcase" loading="lazy" />
-          <div class="card-top">
-            <span class="tag">04 &bull; UGC &amp; MODDING</span>
-            <span class="metric">209.9 FPS &bull; 0 B GC</span>
-          </div>
-          <h3>VoxelMint Runtime Model Loader</h3>
-          <p>Asynchronous off-thread OBJ/VMOBJ parser backed by ArrayPool&lt;T&gt;, time-sliced mesh upload, automatic GPU texture capping, and IDisposable handles.</p>
-        </div>
-        <ul class="specs">
-          <li>Stream / Path / URL</li>
-          <li>Auto MipMaps</li>
-          <li>7/7 NUnit Tests</li>
-        </ul>
-        <div class="card-links">
-          <a href="https://assetstore.unity.com/publishers/169136" target="_blank" rel="noopener">Unity Asset Store</a>
-          <a href="https://voxelmint.itch.io" target="_blank" rel="noopener">Free Lite / Pro on itch.io</a>
-        </div>
-      </article>
-
+      <!-- 05 Sky & Weather (LIVE ON FAB) -->
       <article class="card">
         <div>
           <img class="card-thumb" src="./media/05_cover.png" alt="VoxelMint Sky and Weather 24h Biomes Showcase" loading="lazy" />
           <div class="card-top">
-            <span class="tag">05 &bull; ENVIRONMENT</span>
+            <span class="tag tag-live">LIVE ON FAB &bull; ENVIRONMENT</span>
             <span class="metric">206.8 FPS &bull; 0 B GC</span>
           </div>
           <h3>VoxelMint Sky &amp; Weather</h3>
-          <p>Zero-texture 24h procedural skybox shader, ScriptableObject weather biomes, trigger zones, wind/rain reactors, and FMOD/Wwise audio bridge.</p>
+          <p>Zero-texture 24h procedural HLSL skybox shader, ScriptableObject weather biomes, trigger zones, wind/rain reactors, and FMOD/Wwise audio bridge.</p>
         </div>
         <ul class="specs">
-          <li>RenderGraph Safe</li>
+          <li>HLSL / RenderGraph Safe</li>
           <li>URP + Built-in</li>
           <li>4 Biome Presets</li>
         </ul>
         <div class="card-links">
-          <a href="https://assetstore.unity.com/publishers/169136" target="_blank" rel="noopener">Unity Asset Store</a>
-          <a href="https://voxelmint.itch.io" target="_blank" rel="noopener">Free Lite / Pro on itch.io</a>
+          <a class="link-fab" href="https://www.fab.com/listings/ae2ccb0e-b8a9-4e6c-8e52-3ff86fa6dbeb" target="_blank" rel="noopener">Epic Fab (Live)</a>
+          <a href="https://voxelmint.itch.io/voxelmint-sky-weather-procedural-24h-skybox-biomes" target="_blank" rel="noopener">itch.io (Lite/Pro)</a>
+          <a class="link-yt" href="https://youtu.be/cvY-3JZiV5w" target="_blank" rel="noopener">Showcase</a>
+          <a class="link-yt" href="https://youtu.be/1C_yLGjZuNc" target="_blank" rel="noopener">Tutorial</a>
         </div>
       </article>
 
+      <!-- 04 Runtime Model Loader (LIVE ON FAB) -->
+      <article class="card">
+        <div>
+          <img class="card-thumb" src="./media/04_cover.png" alt="VoxelMint Runtime Model Loader Workshop Showcase" loading="lazy" />
+          <div class="card-top">
+            <span class="tag tag-live">LIVE ON FAB &bull; ASYNC &amp; UGC</span>
+            <span class="metric">209.9 FPS &bull; 0 B GC</span>
+          </div>
+          <h3>VoxelMint Runtime Model Loader</h3>
+          <p>Asynchronous off-thread OBJ/VMOBJ parser backed by ArrayPool&lt;T&gt;, time-sliced mesh upload, automatic GPU VRAM texture capping, and IDisposable handles.</p>
+        </div>
+        <ul class="specs">
+          <li>Off-Thread Async</li>
+          <li>Stream / Path / URL</li>
+          <li>7/7 NUnit Tests</li>
+        </ul>
+        <div class="card-links">
+          <a class="link-fab" href="https://www.fab.com/listings/d25cb2c0-883e-40a8-90b8-59f0687f955d" target="_blank" rel="noopener">Epic Fab (Live)</a>
+          <a href="https://voxelmint.itch.io/voxelmint-runtime-model-loader-async-zero-stall-obj" target="_blank" rel="noopener">itch.io (Lite/Pro)</a>
+          <a class="link-yt" href="https://youtu.be/YKJuxY2ixE4" target="_blank" rel="noopener">Showcase</a>
+          <a class="link-yt" href="https://youtu.be/4b_J_UB08iE" target="_blank" rel="noopener">Tutorial</a>
+        </div>
+      </article>
+
+      <!-- 03 Project Guardian (LIVE ON FAB) -->
+      <article class="card">
+        <div>
+          <img class="card-thumb" src="./media/03_cover.png" alt="VoxelMint Project Guardian Before vs After Showcase" loading="lazy" />
+          <div class="card-top">
+            <span class="tag tag-live">LIVE ON FAB &bull; EDITOR QA</span>
+            <span class="metric">&le; 8 ms/Frame Budget</span>
+          </div>
+          <h3>VoxelMint Project Guardian</h3>
+          <p>Standalone, Odin-free time-sliced Unity Editor project validator with crash-safe JSON checkpoints, one-click Auto-Fixers, and opt-in CI build gatekeeping.</p>
+        </div>
+        <ul class="specs">
+          <li>Custom Editor Tool</li>
+          <li>Auto-Fixers + JSON</li>
+          <li>4/4 NUnit Tests</li>
+        </ul>
+        <div class="card-links">
+          <a class="link-fab" href="https://www.fab.com/listings/7cf55f36-3007-4b23-adbe-b3624ded2204" target="_blank" rel="noopener">Epic Fab (Live)</a>
+          <a href="https://voxelmint.itch.io/voxelmint-project-guardian-time-sliced-asset-validator" target="_blank" rel="noopener">itch.io (Lite/Pro)</a>
+          <a class="link-yt" href="https://youtu.be/eCCViTgX534" target="_blank" rel="noopener">Showcase</a>
+          <a class="link-yt" href="https://youtu.be/Q67k3Aa1o_g" target="_blank" rel="noopener">Tutorial</a>
+        </div>
+      </article>
+
+      <!-- 01 Procedural UI -->
+      <article class="card">
+        <div>
+          <img class="card-thumb" src="./media/01_cover.png" alt="VoxelMint Procedural UI Showcase" loading="lazy" />
+          <div class="card-top">
+            <span class="tag">01 &bull; UI / SDF SHADERS</span>
+            <span class="metric">229.4 FPS &bull; 0 B GC</span>
+          </div>
+          <h3>VoxelMint Procedural UI</h3>
+          <p>Single-batch SDF rounded corners, asymmetric borders, dashed strokes, ScriptableObject themes, pooled toast notifications, and explicit gamepad navigation.</p>
+        </div>
+        <ul class="specs">
+          <li>1 Shared Material</li>
+          <li>Gamepad Nav + Pooling</li>
+          <li>5/5 NUnit Tests</li>
+        </ul>
+        <div class="card-links">
+          <a href="https://voxelmint.itch.io/voxelmint-procedural-ui-unity-6-urp-gamepad-kit" target="_blank" rel="noopener">itch.io (Live Lite/Pro)</a>
+          <a class="link-yt" href="https://youtu.be/sp075G1FkHo" target="_blank" rel="noopener">Showcase</a>
+          <a class="link-yt" href="https://youtu.be/qKzs6lNkaYM" target="_blank" rel="noopener">Tutorial</a>
+        </div>
+      </article>
+
+      <!-- 06 Secondary Motion -->
       <article class="card">
         <div>
           <img class="card-thumb" src="./media/06_cover.png" alt="VoxelMint Secondary Motion Verlet Solver Showcase" loading="lazy" />
           <div class="card-top">
-            <span class="tag">06 &bull; PHYSICS</span>
+            <span class="tag">06 &bull; PHYSICS &amp; RIGGING</span>
             <span class="metric">222.5 FPS &bull; 0 B GC</span>
           </div>
           <h3>VoxelMint Secondary Motion</h3>
@@ -313,15 +421,39 @@
           <li>4/4 NUnit Tests</li>
         </ul>
         <div class="card-links">
-          <a href="https://assetstore.unity.com/publishers/169136" target="_blank" rel="noopener">Unity Asset Store</a>
-          <a href="https://voxelmint.itch.io" target="_blank" rel="noopener">Free Lite / Pro on itch.io</a>
+          <a href="https://voxelmint.itch.io/voxelmint-secondary-motion-zero-gc-spring-bones-colliders" target="_blank" rel="noopener">itch.io (Live Lite/Pro)</a>
+          <a class="link-yt" href="https://youtu.be/onrYhonmRus" target="_blank" rel="noopener">Showcase</a>
+          <a class="link-yt" href="https://youtu.be/i3LeSVmxnbU" target="_blank" rel="noopener">Tutorial</a>
+        </div>
+      </article>
+
+      <!-- 02 Debug Pro -->
+      <article class="card">
+        <div>
+          <img class="card-thumb" src="./media/02_cover.png" alt="VoxelMint Debug Pro Showcase" loading="lazy" />
+          <div class="card-top">
+            <span class="tag">02 &bull; GPU DEBUGGING</span>
+            <span class="metric">200.0 FPS &bull; 0 B GC</span>
+          </div>
+          <h3>VoxelMint Debug Pro</h3>
+          <p>GPU-instanced 3D lines, rays, oriented boxes, spheres, and world-projected labels that render identically in Editor and Development Builds with Release IL stripping.</p>
+        </div>
+        <ul class="specs">
+          <li>1,050+ Instanced Shapes</li>
+          <li>Release IL Stripped</li>
+          <li>4/4 NUnit Tests</li>
+        </ul>
+        <div class="card-links">
+          <a href="https://voxelmint.itch.io/voxelmint-debug-pro-gpu-instanced-runtime-gizmos" target="_blank" rel="noopener">itch.io (Live Lite/Pro)</a>
+          <a class="link-yt" href="https://youtu.be/Zf2TZ5iUP_M" target="_blank" rel="noopener">Showcase</a>
+          <a class="link-yt" href="https://youtu.be/IuZiSztVJPk" target="_blank" rel="noopener">Tutorial</a>
         </div>
       </article>
     </section>
 
-    <div class="section-head">
-      <h2>Unreal Engine 5.5+ C++ Plugins (Epic Fab)</h2>
-      <span>Modular .uplugin Architecture &bull; Editor &amp; Runtime Modules</span>
+    <div class="section-head" id="ue5-plugins">
+      <h2>Unreal Engine 5.5+ C++ Plugins (Modular .uplugin Architecture)</h2>
+      <span>Editor &amp; Runtime Modules &bull; Automation Specs &bull; Full C++ Source</span>
     </div>
 
     <section class="grid">
@@ -341,7 +473,7 @@
           <li>Full C++ Source</li>
         </ul>
         <div class="card-links">
-          <a href="https://www.fab.com/sellers/VoxelMint%20Studio" target="_blank" rel="noopener">View on Epic Fab</a>
+          <a href="https://www.fab.com/sellers/VoxelMint%20Studio" target="_blank" rel="noopener">Epic Fab Seller Page</a>
         </div>
       </article>
 
@@ -361,7 +493,7 @@
           <li>LOD Presets</li>
         </ul>
         <div class="card-links">
-          <a href="https://www.fab.com/sellers/VoxelMint%20Studio" target="_blank" rel="noopener">View on Epic Fab</a>
+          <a href="https://www.fab.com/sellers/VoxelMint%20Studio" target="_blank" rel="noopener">Epic Fab Seller Page</a>
         </div>
       </article>
 
@@ -381,24 +513,52 @@
           <li>LOD Parity</li>
         </ul>
         <div class="card-links">
-          <a href="https://www.fab.com/sellers/VoxelMint%20Studio" target="_blank" rel="noopener">View on Epic Fab</a>
+          <a href="https://www.fab.com/sellers/VoxelMint%20Studio" target="_blank" rel="noopener">Epic Fab Seller Page</a>
         </div>
       </article>
     </section>
 
+    <div class="section-head" id="services">
+      <h2>Engineering Services &amp; Core Stack (Available for Remote Hire)</h2>
+      <span>Freelance Milestones &bull; Studio Contracts &bull; Protected 7-Day Trial Evaluation Builds</span>
+    </div>
+
+    <section class="service-grid">
+      <div class="service-card">
+        <h3>Unity 6 C# Gameplay &amp; UI Systems</h3>
+        <p>Clean modular architecture (.asmdef), ScriptableObject data pipelines, Input System + Gamepad navigation, procedural SDF UI, and NUnit test suites.</p>
+      </div>
+      <div class="service-card">
+        <h3>URP Optimization &amp; Zero-GC Profiling</h3>
+        <p>Eliminating GC spikes, draw-call batching, GPU instancing, async/off-thread streaming, and Unity Profiler / Frame Debugger optimization for PC &amp; mobile.</p>
+      </div>
+      <div class="service-card">
+        <h3>Custom Unity Editor Tools &amp; QA</h3>
+        <p>Time-sliced asset validators, automated fixing pipelines, inspector extensions, SceneView gizmos, and CI build gatekeepers that speed up content teams.</p>
+      </div>
+      <div class="service-card">
+        <h3>Shaders, Physics &amp; UE 5.5 C++</h3>
+        <p>Custom HLSL / URP shaders (procedural sky, UI SDF, weather), deterministic Verlet cloth/hair physics with capsule push-out, and modular UE 5.5 C++ plugins.</p>
+      </div>
+    </section>
+
     <section id="contact">
-      <h2>Support, Custom Bounties &amp; Licensing</h2>
-      <p>Need custom integration, studio licensing, or evaluation builds before purchase? Reach out directly:</p>
-      <p style="margin-top: 0.75rem;">
-        <strong>Support Email:</strong> <a href="mailto:mazen.nafee@gmail.com">mazen.nafee@gmail.com</a><br />
-        <strong>Unity Asset Store:</strong> <a href="https://assetstore.unity.com/publishers/169136" target="_blank" rel="noopener">Publisher #169136</a> &bull;
-        <strong>Epic Fab:</strong> <a href="https://www.fab.com/sellers/VoxelMint%20Studio" target="_blank" rel="noopener">VoxelMint Studio</a> &bull;
-        <strong>itch.io:</strong> <a href="https://voxelmint.itch.io" target="_blank" rel="noopener">voxelmint.itch.io</a>
+      <h2>Hire Me, Custom Bounties &amp; Studio Licensing</h2>
+      <p>
+        Looking for a reliable remote Unity 6 / UE 5.5 programmer, technical polish contractor, or custom tool engineer? I can ship clean, tested milestones fast &mdash; and for tool/optimization contracts I can even deliver a <strong>protected evaluation build</strong> inside your project first so you can verify performance before full release.
       </p>
+      <div class="contact-links">
+        <a class="btn btn-hire" href="mailto:mazen.nafee@gmail.com?subject=Unity%20%2F%20UE5%20Engineering%20Inquiry">Email: mazen.nafee@gmail.com</a>
+        <a class="btn btn-primary" href="https://www.fab.com/sellers/VoxelMint%20Studio" target="_blank" rel="noopener">Epic Fab (3 Live)</a>
+        <a class="btn" href="https://voxelmint.itch.io" target="_blank" rel="noopener">itch.io (6 Live)</a>
+        <a class="btn" href="https://assetstore.unity.com/publishers/169136" target="_blank" rel="noopener">Unity Asset Store</a>
+        <a class="btn btn-yt" href="https://www.youtube.com/@voxelmint_dev" target="_blank" rel="noopener">YouTube (@voxelmint_dev)</a>
+        <a class="btn" href="https://github.com/mazennafe73-dev" target="_blank" rel="noopener">GitHub</a>
+      </div>
     </section>
 
     <footer>
-      <p>&copy; 2026 VoxelMint Studio. Built in Unity 6 &amp; Unreal Engine 5.5+.</p>
+      <p>&copy; 2026 Mazen Nafe &mdash; VoxelMint Studio. Built in Unity 6 &amp; Unreal Engine 5.5+.</p>
     </footer>
   </div>
 </body>
